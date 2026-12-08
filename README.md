@@ -133,18 +133,35 @@ linear with Gaussian noise, there are no hidden common causes and the graphs are
   this guess is wrong, but the next version should shuffle columns.
 - The worlds are linear and Gaussian with small graphs and no hidden causes, and transfer to real datasets was
   not confirmed.
-- Each model was trained once, and the checkpoint was chosen on development sets.
+- Each model was trained once, and the trained model was kept because it passed a check on development sets.
 
 ## Try it
 
-The project needs Python 3.12+ and [uv](https://docs.astral.sh/uv/).
+The project needs Python 3.12+ and a recent [uv](https://docs.astral.sh/uv/).
+
+### Evaluate a model
+
+The [verifiers](https://github.com/PrimeIntellect-ai/verifiers) environment in
+[`environments/causal_agent_bench`](environments/causal_agent_bench) serves the same tasks, `python` tool and grader
+for Prime Intellect's tools. With a Prime Intellect account (`prime login`), this evaluates a model on 20 held-out
+tasks:
+
+```bash
+uv venv && uv pip install -e environments/causal_agent_bench
+uv run vf-run causal-agent-bench -n 20
+```
+
+Its [README](environments/causal_agent_bench) shows how to use another API with local Docker, and how the answer
+key is kept out of the agent's sandbox.
+
+### Run one episode by hand
+
+You can run one episode locally without a GPU or an API key. The tool calls below are written by hand, since
+model-written code should only run inside the sandboxed containers.
 
 ```bash
 uv sync
 ```
-
-You can run one episode locally without a GPU. The tool calls below are written by hand, since model-written code
-should only run inside the sandboxed containers.
 
 ```python
 import json
@@ -167,6 +184,7 @@ Building tasks needs the CauseNet-Precision dump from [causenet.org](https://cau
 uv run python scripts/build_tasks.py --out-dir outputs/dataenv/v3 --train 4000 --dev 200 --test 500 --workers 8
 uv run python scripts/build_transfer.py --out-dir outputs/dataenv/transfer --per-family 12 \
     --qrdata <QRData's benchmark/ directory, with data/ unzipped>
+uv run python scripts/export_tasks.py --tasks-dir outputs/dataenv/v3 --out outputs/prime/tasks-v3.jsonl.gz
 
 uv run --with modal modal deploy scripts/modal_app.py
 uv run --with modal modal run scripts/modal_app.py::isolation_main      # the sandbox must fail to read secrets
@@ -238,7 +256,8 @@ src/causalagentbench/
   audit.py         how often single sources and shortcuts are right
   bnrep.py         transfer tasks on published networks
   qrdata.py        QRData loader and its grading rule
-scripts/           build tasks, train (TRL GRPO), evaluate on Modal, pre-registered analysis
+scripts/           build and export tasks, train (TRL GRPO), evaluate on Modal, pre-registered analysis
+environments/      the verifiers environment for Prime Intellect
 docs/              design, pre-registration, results, and the README figures
 data/              sample tasks and the bnRep networks
 tests/             environment, sandbox, grading, graphs, naming and analysis
@@ -251,7 +270,7 @@ tests/             environment, sandbox, grading, graphs, naming and analysis
 ```bash
 uv sync
 uv run pytest -q
-uv run ruff check src tests scripts && uv run mypy src
+uv run ruff check src tests scripts environments && uv run mypy src
 uv run --with pillow python docs/figures/render.py    # re-render the README figures (needs Google Chrome)
 ```
 

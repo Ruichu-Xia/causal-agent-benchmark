@@ -1,0 +1,28 @@
+[project]
+name = "causal-agent-bench"
+version = "0.1.0"
+description = "Answer causal questions about simulated data with a sandboxed python tool; every answer is graded exactly."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+keywords = ["causal-inference", "data-analysis", "tool-use", "multi-turn", "rl-environment"]
+# pandas, scipy, statsmodels and causal-learn serve the agent's python tool; they install with the tool server.
+dependencies = [
+    "verifiers>=0.4.1,<0.5",
+    "pydantic>=2",
+    "numpy>=2.1",
+    "pandas>=2.2",
+    "scipy>=1.13",
+    "statsmodels>=0.14",
+    "causal-learn>=0.1.4.8",
+]
+
+[project.urls]
+Homepage = "https://github.com/Ruichu-Xia/causal-agent-benchmark"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["causal_agent_bench"]

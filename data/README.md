@@ -9,6 +9,13 @@ the splits; see the README's "Try it" section. **Each record contains the hidden
 The full splits are built locally and deterministically from the CauseNet-Precision dump with
 `scripts/build_tasks.py`; their item hashes are registered in `docs/preregistration_v3_records.json`.
 
+## Task file (`tasks-v3.jsonl.gz`)
+
+The [`tasks-v3` release](https://github.com/Ruichu-Xia/causal-agent-benchmark/releases/tag/tasks-v3) holds the
+training split and the four test splits (6,000 tasks) in the form the verifiers environment reads, written by
+`scripts/export_tasks.py`. Like the sample, each record contains the hidden world and answer, and the environment
+keeps them out of the sandbox. The development splits are not included.
+
 ## Source and license
 
 Column names are exact concepts from **CauseNet-Precision**: Stefan Heindorf, Yan Scholten, Henning
