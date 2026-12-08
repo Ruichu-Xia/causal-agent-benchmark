@@ -32,8 +32,9 @@ uv run vf-run causal-agent-bench -n 20 -m gpt-4.1-mini \
   --env.agent.runtime.type docker
 ```
 
-The first run downloads the 2 MB task file and checks it against a pinned checksum. Each run writes its traces and
-scores to `outputs/`.
+The first run downloads the 2 MB task file and checks it against a pinned checksum. Each sandbox then spends a few
+minutes installing the tool's packages before its rollout starts. Each run writes its traces and scores to
+`outputs/`.
 
 ## Tasks
 
