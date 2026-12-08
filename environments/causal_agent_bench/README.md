@@ -9,22 +9,19 @@ RL training on these tasks raised a 4B model's held-out accuracy from 43% to 63%
 
 ## Quick start
 
-You need Python 3.11+ and a recent [uv](https://docs.astral.sh/uv/) (tested with 0.13; 0.6 is too old). Install the
-environment from a clone of the repository:
+You need a recent [uv](https://docs.astral.sh/uv/) (tested with 0.13; 0.6 is too old) and a Prime Intellect
+account. In a new folder:
 
 ```bash
-git clone https://github.com/Ruichu-Xia/causal-agent-benchmark && cd causal-agent-benchmark
-uv venv && uv pip install -e environments/causal_agent_bench
-```
-
-With a Prime Intellect account (`prime login`), this evaluates the default model on 20 test tasks. The model runs
-on Prime Inference and its code runs in Prime sandboxes.
-
-```bash
+uv tool install prime && prime login
+uv init --bare && uv venv
+prime env install ruichu-xia/causal-agent-bench
 uv run vf-run causal-agent-bench -n 20
 ```
 
-To use any OpenAI-compatible API instead, and run the model's code in local Docker:
+This evaluates the default model on 20 held-out tasks. The model runs on Prime Inference and its code runs in Prime
+sandboxes, both billed to your Prime account. To use any OpenAI-compatible API instead, and run the model's code in
+local Docker:
 
 ```bash
 uv run vf-run causal-agent-bench -n 20 -m gpt-4.1-mini \
@@ -34,7 +31,8 @@ uv run vf-run causal-agent-bench -n 20 -m gpt-4.1-mini \
 
 The first run downloads the 2 MB task file and checks it against a pinned checksum. Each sandbox then spends a few
 minutes installing the tool's packages before its rollout starts. Each run writes its traces and scores to
-`outputs/`.
+`outputs/`. To work on the environment itself, install it from a clone of the repository with
+`uv pip install -e environments/causal_agent_bench`.
 
 ## Tasks
 

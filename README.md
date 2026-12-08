@@ -141,13 +141,15 @@ The project needs Python 3.12+ and a recent [uv](https://docs.astral.sh/uv/).
 
 ### Evaluate a model
 
-The [verifiers](https://github.com/PrimeIntellect-ai/verifiers) environment in
-[`environments/causal_agent_bench`](environments/causal_agent_bench) serves the same tasks, `python` tool and grader
-for Prime Intellect's tools. With a Prime Intellect account (`prime login`), this evaluates a model on 20 held-out
-tasks:
+The environment is on Prime Intellect's
+[Environments Hub](https://app.primeintellect.ai/dashboard/environments/ruichu-xia/causal-agent-bench) as a
+[verifiers](https://github.com/PrimeIntellect-ai/verifiers) environment with the same tasks, `python` tool and
+grader. With a Prime Intellect account, this evaluates a model on 20 held-out tasks, run from a new folder:
 
 ```bash
-uv venv && uv pip install -e environments/causal_agent_bench
+uv tool install prime && prime login
+uv init --bare && uv venv
+prime env install ruichu-xia/causal-agent-bench
 uv run vf-run causal-agent-bench -n 20
 ```
 

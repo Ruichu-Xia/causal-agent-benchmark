@@ -16,6 +16,7 @@ htmlcov/
 .coverage
 .coverage.*
 coverage.xml
+.prime/
 
 # Secrets (keep .env.example tracked)
 .env
